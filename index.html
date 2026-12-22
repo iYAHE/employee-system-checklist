@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee system: feature selection</title>
+<meta name="description" content="Choose what your employee system will do. 36 features, five short questions, about ten minutes.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d2a22">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Employee system: feature selection">
+<meta property="og:description" content="Choose what your employee system will do. 36 features, five short questions, about ten minutes.">
+<meta property="og:image" content="https://iyahe.github.io/employee-system-checklist/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230d2a22'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23c9a35c' stroke-width='3.2' stroke-dasharray='2.2 2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: a dark green watch-dial hero that tracks all 36 decisions, over a porcelain ledger of feature rows, closed by a dark review band. */
+  --dial:#0d2a22;            /* dial green: hero, top bar, review band */
+  --dial-line:rgba(235,230,214,.16);
+  --bone:#ebe6d6;            /* text on dial green */
+  --bone-dim:rgba(235,230,214,.66);
+  --brass:#c9a35c;           /* accent on dial green */
+  --brass-deep:#7d5d1f;      /* accent on porcelain */
+  --paper:#f1f2ec;           /* porcelain page */
+  --card:#fafaf6;
+  --rule:#d6dacf;
+  --ink:#13241d;
+  --ink-2:#51615a;
+  --nice:#e9dcb9;
+  --no:#dfe2da;
+  --display:"Bodoni Moda","Amiri","Bodoni 72",Didot,"Times New Roman",serif;
+  --body:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --spring:cubic-bezier(.34,1.45,.5,1);
+  --dir:1;
+  --gx:78%;
+}
+[dir=rtl]{--dir:-1;--gx:22%}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:light;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+[dir=rtl] body{line-height:1.85}
+[dir=rtl] *{letter-spacing:0!important}
+h1,h2,h3,p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin-inline:auto;padding-inline:clamp(20px,4vw,32px)}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:30;background:var(--dial);color:var(--bone);border-bottom:1px solid var(--dial-line)}
+.bar-in{display:flex;align-items:center;gap:14px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;font:500 .76rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+[dir=rtl] .brand{font-size:.98rem}
+.brand svg{width:22px;height:22px;flex:none}
+.bar-count{margin-inline-start:auto;font-size:.86rem;color:var(--bone-dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar-count b{color:var(--bone);font-weight:600}
+.bc-short{display:none}
+.lang{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;border:1px solid var(--dial-line);border-radius:999px;padding:3px;flex:none}
+.lang button{position:relative;z-index:1;border:0;background:none;color:var(--bone-dim);padding:6px 12px;border-radius:999px;cursor:pointer;font-size:.82rem;font-weight:500;line-height:1.2;transition:color .25s}
+.lang button[aria-pressed=true]{color:var(--dial)}
+.lang .thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--bone);transition:transform .45s var(--spring)}
+.lang[data-lang=ar] .thumb{transform:translateX(100%)}
+.progress{position:absolute;inset-inline:0;bottom:-1px;height:2px;background:var(--brass);transform:scaleX(var(--p,0));transform-origin:left;transition:transform .7s var(--ease)}
+[dir=rtl] .progress{transform-origin:right}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;border:1px solid transparent;padding:11px 22px;font-weight:600;font-size:.93rem;line-height:1.3;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .2s var(--ease),background-color .25s,color .25s,border-color .25s,box-shadow .3s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-brass{background:var(--brass);color:var(--dial)}
+.btn-line{border-color:rgba(235,230,214,.3);color:var(--bone);background:none}
+@media (hover:hover){
+  .btn-brass:hover{background:#dab975}
+  .btn-line:hover{border-color:var(--brass);color:var(--brass)}
+  .lang button:hover{color:var(--bone)}
+  .lang button[aria-pressed=true]:hover{color:var(--dial)}
+}
+.bar .btn{padding:8px 16px;font-size:.84rem}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--dial);color:var(--bone);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 75% at var(--gx) 46%,rgba(201,163,92,.13),transparent 70%);pointer-events:none}
+.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:clamp(28px,5vw,76px);align-items:center;padding-block:clamp(36px,6.5vw,80px) clamp(40px,7vw,86px)}
+.eyebrow{font:500 .74rem/1.2 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+[dir=rtl] .eyebrow{font-size:1rem}
+.hero h1{margin-top:18px;font:500 clamp(2.3rem,5.4vw,4rem)/1.05 var(--display);letter-spacing:-.012em;text-wrap:balance}
+[dir=rtl] .hero h1{font-weight:700;line-height:1.32;font-size:clamp(2.2rem,5vw,3.6rem)}
+.lead{margin-top:20px;max-width:54ch;color:var(--bone-dim);font-size:1.05rem}
+.steps{list-style:none;margin:30px 0 0;padding:22px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border-top:1px solid var(--dial-line)}
+.steps li{display:grid;gap:3px;align-content:start}
+.steps .sn{font:500 1.5rem/1.1 var(--display);color:var(--brass)}
+.steps b{font-weight:600}
+.steps .sd{font-size:.86rem;line-height:1.45;color:var(--bone-dim)}
+[dir=rtl] .steps .sd{line-height:1.7}
+.hero-cta{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.saved{font-size:.84rem;color:var(--bone-dim)}
+
+.dial{position:relative;width:min(100%,430px);aspect-ratio:1;margin-inline:auto}
+.dial svg{position:relative;display:block;width:100%;height:100%;overflow:visible}
+.guilloche{position:absolute;inset:13%;border-radius:50%;background:repeating-radial-gradient(circle,rgba(235,230,214,.05) 0 1px,transparent 1px 7px);-webkit-mask:radial-gradient(circle closest-side,#000 35%,transparent 96%);mask:radial-gradient(circle closest-side,#000 35%,transparent 96%)}
+.ring{fill:none;stroke:var(--dial-line);stroke-width:1}
+.tick{fill:none;stroke:rgba(235,230,214,.5);stroke-width:5;stroke-linecap:round;stroke-dasharray:1 100;transition:stroke-dasharray .55s var(--spring),stroke .35s;animation:tick-in .55s var(--ease) both;animation-delay:calc(250ms + var(--i) * 22ms)}
+.tick[data-v=must]{stroke:var(--brass);stroke-dasharray:100 100}
+.tick[data-v=nice]{stroke:rgba(201,163,92,.62);stroke-dasharray:56 100}
+.tick[data-v=no]{stroke:rgba(235,230,214,.3);stroke-dasharray:22 100}
+.tick.hov{stroke:#fff}
+.hit{fill:none;stroke:transparent;stroke-width:15;pointer-events:stroke;cursor:pointer}
+.ptr{fill:var(--brass);transform-origin:200px 200px;transform:rotate(var(--a,0deg));transition:transform .9s var(--spring),opacity .4s}
+.dial.complete .ptr{opacity:0}
+.dial::after{content:"";position:absolute;inset:-2%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 78%,rgba(255,238,196,.6) 93%,transparent 100%);-webkit-mask:radial-gradient(circle closest-side,transparent 69%,#000 70% 90%,transparent 91%);mask:radial-gradient(circle closest-side,transparent 69%,#000 70% 90%,transparent 91%);opacity:0;pointer-events:none}
+.dial.gleam::after{animation:gleam 1.9s var(--ease) 1}
+.dial-center{position:absolute;inset:24%;display:grid;place-content:center;text-align:center;pointer-events:none}
+.dc-count{display:flex;align-items:baseline;justify-content:center;gap:4px;direction:ltr;font:500 clamp(3.1rem,8.6vw,4.9rem)/1 var(--display);letter-spacing:-.02em;font-variant-numeric:lining-nums;transition:color .5s}
+.dc-count small{font-size:.38em;letter-spacing:0;color:var(--brass)}
+.dial.complete .dc-count{color:var(--brass)}
+#dialN{display:inline-block}
+#dialN.bump{animation:bump .5s var(--spring)}
+.dc-label{margin-top:8px;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--bone-dim)}
+[dir=rtl] .dc-label{font-size:.98rem}
+.peek{display:none;justify-items:center}
+.dial.peeking .dc-main{display:none}
+.dial.peeking .peek{display:grid}
+.pk-num{font:500 2rem/1 var(--display);color:var(--brass)}
+.pk-name{margin-top:8px;font-weight:600;font-size:.96rem;line-height:1.3;text-wrap:balance}
+.pk-state{margin-top:6px;font-size:.78rem;color:var(--bone-dim)}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.84rem;color:var(--bone-dim)}
+.legend .k{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:4px;border-radius:2px;background:var(--brass)}
+.legend .lm i{height:18px}
+.legend .ln i{height:11px;opacity:.62}
+.legend .lx i{height:5px;background:var(--bone);opacity:.4}
+.legend b{color:var(--bone);font-weight:600;font-variant-numeric:tabular-nums}
+
+.rise{animation:rise .85s var(--ease) both;animation-delay:calc(var(--d,0) * 90ms)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes tick-in{from{opacity:0}}
+@keyframes bump{from{transform:translateY(24%);opacity:.2}}
+@keyframes gleam{0%{opacity:0;transform:rotate(-90deg)}15%,80%{opacity:1}100%{opacity:0;transform:rotate(270deg)}}
+@keyframes pulse{40%{transform:scale(1.2)}}
+@keyframes flash{0%,100%{background-color:transparent}25%{background-color:rgba(201,163,92,.2)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(201,163,92,.6)}70%,100%{box-shadow:0 0 0 20px rgba(201,163,92,0)}}
+
+/* ---------- feature ledger ---------- */
+main{padding-bottom:12px}
+.sec{padding-top:clamp(44px,7vw,78px);scroll-margin-top:60px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1.5px solid var(--ink)}
+.sec-head h2{font:500 clamp(1.65rem,3.6vw,2.35rem)/1.12 var(--display);letter-spacing:-.01em;text-wrap:balance}
+[dir=rtl] .sec-head h2{font-weight:700;line-height:1.45;font-size:clamp(1.75rem,3.8vw,2.5rem)}
+.sec-count{display:inline-flex;align-items:center;gap:7px;padding-bottom:5px;font-size:.86rem;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap;transition:color .3s}
+.sec-count svg{width:16px;height:16px;fill:none;stroke:var(--brass-deep);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .5s var(--ease) .1s}
+.sec.done .sec-count{color:var(--brass-deep);font-weight:600}
+.sec.done .sec-count svg{stroke-dashoffset:0}
+.sec-intro{margin-top:12px;max-width:62ch;color:var(--ink-2)}
+
+.row{position:relative;display:grid;grid-template-columns:60px minmax(0,1fr) minmax(300px,344px);column-gap:20px;align-items:start;padding:22px 0;border-bottom:1px solid var(--rule);scroll-margin-top:96px}
+.row::before{content:"";position:absolute;inset-block:22px;inset-inline-start:-15px;width:3px;border-radius:2px;background:var(--ink);transform:scaleY(0);transform-origin:top;transition:transform .45s var(--spring),background-color .3s}
+.row[data-v]::before{transform:scaleY(1)}
+.row[data-v=nice]::before{background:var(--brass)}
+.row[data-v=no]::before{background:var(--rule)}
+.num{font:500 1.75rem/1.15 var(--display);color:var(--brass-deep);font-variant-numeric:lining-nums tabular-nums;transition:opacity .3s}
+.row.pulse .num{animation:pulse .5s var(--spring)}
+.row.flash{animation:flash 1.5s var(--ease)}
+.name{font-weight:600;font-size:1.06rem;line-height:1.38;transition:opacity .3s}
+.desc{margin-top:5px;max-width:58ch;font-size:.96rem;color:var(--ink-2);transition:opacity .3s}
+.row[data-v=no] .name,.row[data-v=no] .desc,.row[data-v=no] .num{opacity:.55}
+.note-btn{margin-top:10px;padding:2px 0;border:0;background:none;color:var(--brass-deep);font-size:.85rem;font-weight:500;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:text-decoration-color .2s}
+.note-btn::before{content:"+ "}
+.note-btn[aria-expanded=true]::before{content:"\2212  "}
+@media (hover:hover){.note-btn:hover{text-decoration-color:currentColor}}
+.note-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.note-wrap.open{grid-template-rows:1fr}
+.note-wrap>div{min-height:0;overflow:hidden;visibility:hidden;margin-inline:-4px;padding:0 4px 4px;transition:visibility 0s .4s}
+.note-wrap.open>div{visibility:visible;transition-delay:0s}
+.note-wrap textarea{margin-top:8px;max-width:58ch}
+input[type=text],textarea{display:block;width:100%;padding:11px 13px;background:var(--card);border:1px solid var(--rule);border-radius:10px;font-size:1rem;line-height:1.5;resize:vertical;transition:border-color .25s,box-shadow .25s}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--brass-deep);box-shadow:0 0 0 3px rgba(201,163,92,.28)}
+::placeholder{color:#89948e;opacity:1}
+
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;background:var(--card);border:1px solid var(--rule);border-radius:999px;isolation:isolate}
+.seg button{position:relative;z-index:1;padding:10px 4px;border:0;background:none;border-radius:999px;color:var(--ink-2);font-size:.86rem;font-weight:500;line-height:1.3;white-space:nowrap;cursor:pointer;transition:color .25s}
+[dir=rtl] .seg button{font-size:.95rem;padding-block:8px}
+.seg .thumb{position:absolute;z-index:0;top:4px;bottom:4px;inset-inline-start:4px;width:calc((100% - 8px) / 3);border-radius:999px;background:var(--dial);opacity:0;transform:translateX(calc(var(--pos,0) * 100% * var(--dir))) scale(.86);transition:transform .45s var(--spring),background-color .3s,opacity .25s}
+.seg[data-v] .thumb{opacity:1;transform:translateX(calc(var(--pos,0) * 100% * var(--dir)))}
+.seg[data-v=must]{--pos:0}
+.seg[data-v=nice]{--pos:1}
+.seg[data-v=no]{--pos:2}
+.seg[data-v=nice] .thumb{background:var(--nice)}
+.seg[data-v=no] .thumb{background:var(--no)}
+.seg button[aria-checked=true]{color:var(--ink);font-weight:600}
+.seg[data-v=must] button[aria-checked=true]{color:var(--bone)}
+@media (hover:hover){.seg button:hover{color:var(--ink)}.seg[data-v=must] button[aria-checked=true]:hover{color:var(--bone)}}
+
+.will-reveal{opacity:0;transform:translateY(16px)}
+.will-reveal.revealed{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease)}
+
+/* ---------- details ---------- */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px;padding-bottom:24px;border-bottom:1px solid var(--rule)}
+.field label,.qlabel{display:block;margin-bottom:9px;font-weight:600;font-size:1rem;line-height:1.4}
+.q{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:20px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.q input[type=text]{max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 17px;border:1px solid var(--rule);border-radius:999px;background:var(--card);font-size:.93rem;font-weight:500;cursor:pointer;transition:background-color .25s,color .25s,border-color .25s,transform .25s var(--spring)}
+.chip:active{transform:scale(.95)}
+.chip[aria-checked=true]{background:var(--dial);border-color:var(--dial);color:var(--bone)}
+.extra{padding-top:24px}
+.extra textarea{max-width:720px}
+
+/* ---------- review ---------- */
+.review{position:relative;margin-top:clamp(52px,8vw,92px);padding-block:clamp(46px,7vw,84px) 36px;background:var(--dial);color:var(--bone);scroll-margin-top:58px}
+.review h2{font:500 clamp(1.95rem,4.6vw,3.1rem)/1.08 var(--display);letter-spacing:-.012em}
+[dir=rtl] .review h2{font-weight:700;line-height:1.4}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:26px;padding:14px 20px;border:1px solid var(--dial-line);border-radius:14px;font-weight:500;transition:border-color .4s,color .4s}
+.status.ok{border-color:rgba(201,163,92,.55);color:var(--brass)}
+.status .btn{padding:8px 16px;font-size:.84rem}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:34px}
+.sum h3{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--dial-line);font:600 .78rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase}
+[dir=rtl] .sum h3{font-size:1rem}
+.sum h3 b{font:500 1.7rem/1 var(--display);letter-spacing:0;color:var(--brass);font-variant-numeric:lining-nums}
+.sum ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px;font-size:.93rem}
+.sum li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:6px;line-height:1.42}
+.sum li .n{padding-top:.12em;font-size:.82rem;color:var(--brass);font-variant-numeric:tabular-nums}
+.sum .c-no li{color:var(--bone-dim)}
+.sum li.empty{display:block;color:var(--bone-dim)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:38px}
+.btn-wa{padding:14px 28px;font-size:1rem}
+.review.ready .btn-wa{animation:ring 2.2s var(--ease) 2}
+.toast{min-height:1.7em;margin-top:16px;color:var(--brass);font-weight:500}
+#fallback{margin-top:10px;max-width:720px;background:rgba(235,230,214,.06);border-color:var(--dial-line);color:var(--bone)}
+.reset{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:34px;padding-top:20px;border-top:1px solid var(--dial-line);font-size:.86rem;color:var(--bone-dim)}
+.linkish{padding:0;border:0;background:none;color:var(--bone-dim);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.linkish.strong{color:var(--brass)}
+.reset .foot-note{margin-inline-start:auto}
+
+/* ---------- print ---------- */
+#printout{display:none}
+@page{margin:16mm}
+@media print{
+  body{background:#fff;color:#000}
+  .bar,.hero,main,.review{display:none!important}
+  #printout{display:block;font-size:10.5pt;line-height:1.45}
+  #printout h1{font:500 21pt/1.2 var(--display);margin-bottom:4pt}
+  #printout h2{font:600 11pt/1.3 var(--body);margin:16pt 0 6pt;text-transform:uppercase;letter-spacing:.08em}
+  #printout .meta{color:#444}
+  #printout table{width:100%;border-collapse:collapse}
+  #printout th,#printout td{padding:5pt 7pt;border-bottom:.6pt solid #bbb;text-align:start;vertical-align:top}
+  #printout th{font-weight:600;border-bottom:1pt solid #000}
+  #printout tr{break-inside:avoid}
+  #printout td.d{white-space:nowrap;font-weight:600}
+  #printout p{margin:3pt 0}
+}
+
+/* ---------- small screens ---------- */
+@media (max-width:860px){
+  .hero-in{grid-template-columns:minmax(0,1fr)}
+  .hero-text{display:contents}
+  .hero-text>.eyebrow{order:1}
+  .hero-text>h1{order:2}
+  .hero-text>.lead{order:3}
+  .hero-dial{order:4;margin-block:30px 2px}
+  .hero-text>.steps{order:5}
+  .hero-text>.hero-cta{order:6}
+  .dial{width:min(84%,340px)}
+  .row{grid-template-columns:46px minmax(0,1fr);column-gap:12px}
+  .row .seg{grid-column:1 / -1;margin-top:16px}
+  .num{font-size:1.5rem}
+  .q{grid-template-columns:46px minmax(0,1fr);column-gap:12px}
+  .sum{grid-template-columns:minmax(0,1fr);gap:26px}
+}
+@media (max-width:640px){
+  .brand span{display:none}
+  .bc-long{display:none}
+  .bc-short{display:inline}
+  .bar-in{gap:10px}
+  .steps{grid-template-columns:minmax(0,1fr);gap:12px}
+  .steps li{grid-template-columns:30px minmax(0,1fr);column-gap:8px}
+  .steps .sn{grid-row:span 2}
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .actions .btn{flex:1 1 auto}
+  .btn-wa{flex-basis:100%}
+  .reset .foot-note{margin-inline-start:0;flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="#c9a35c" stroke-width="3.4" stroke-dasharray="2.4 2.9"/></svg>
+      <span data-t="brand">Feature selection</span>
+    </div>
+    <span class="bar-count"><b id="barN">6</b><span class="bc-long" data-t="barOf"> of 36 decided</span><span class="bc-short">/36</span></span>
+    <div class="lang" id="lang" dir="ltr" role="group" aria-label="Language" data-lang="en">
+      <span class="thumb" aria-hidden="true"></span>
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ar" aria-pressed="false" lang="ar">عربي</button>
+    </div>
+    <a class="btn btn-brass" href="#review" id="toReview"><span class="bc-long" data-t="review">Review and send</span><span class="bc-short" data-t="reviewShort">Send</span></a>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <p class="eyebrow rise" style="--d:0" data-t="eyebrow">Employee management system</p>
+      <h1 class="rise" style="--d:1" data-t="h1">Choose what your employee system will do.</h1>
+      <p class="lead rise" style="--d:2" data-t="lead">Mark each of the 36 features below, answer five short questions, then send your choices back to us. It takes about ten minutes.</p>
+      <ol class="steps rise" style="--d:3">
+        <li><span class="sn">1</span><b data-t="step1">Choose</b><span class="sd" data-t="step1d">Must have, Nice to have or Not needed, for each feature.</span></li>
+        <li><span class="sn">2</span><b data-t="step2">Answer</b><span class="sd" data-t="step2d">Five questions that set the size of the system.</span></li>
+        <li><span class="sn">3</span><b data-t="step3">Send</b><span class="sd" data-t="step3d">One tap sends your choices back by WhatsApp.</span></li>
+      </ol>
+      <div class="hero-cta rise" style="--d:4">
+        <button class="btn btn-brass" id="start" type="button" data-t="start">Start choosing</button>
+        <span class="saved" id="savedNote" data-t="saved">Your progress saves on this device as you go.</span>
+      </div>
+    </div>
+    <div class="hero-dial rise" style="--d:2">
+      <div class="dial" id="dial">
+        <div class="guilloche"></div>
+        <svg id="dialSvg" viewBox="0 0 400 400" role="img" aria-label="6 / 36">
+          <circle class="ring" cx="200" cy="200" r="194"/>
+          <circle class="ring" cx="200" cy="200" r="126"/>
+          <g id="ticks"></g>
+          <path class="ptr" id="ptr" d="M200 55 L194.5 66 L205.5 66 Z"/>
+        </svg>
+        <div class="dial-center">
+          <div class="dc-main">
+            <div class="dc-count"><span id="dialN">6</span><small>/36</small></div>
+            <div class="dc-label" data-t="decided">decided</div>
+          </div>
+          <div class="peek"><span class="pk-num" id="pkNum"></span><span class="pk-name" id="pkName"></span><span class="pk-state" id="pkState"></span></div>
+        </div>
+      </div>
+      <div class="legend">
+        <span class="k lm"><i></i><span data-t="must">Must have</span> <b id="lg-must">6</b></span>
+        <span class="k ln"><i></i><span data-t="nice">Nice to have</span> <b id="lg-nice">0</b></span>
+        <span class="k lx"><i></i><span data-t="no">Not needed</span> <b id="lg-no">0</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div id="list"></div>
+
+  <section class="sec" id="details">
+    <div class="sec-head"><h2 data-t="detailsTitle">Details we need from you</h2></div>
+    <p class="sec-intro" data-t="detailsIntro">These five answers set the size of the system.</p>
+    <div class="grid2">
+      <div class="field"><label for="in-company" data-t="company">Company name</label><input id="in-company" data-k="company" type="text" autocomplete="organization"></div>
+      <div class="field"><label for="in-contact" data-t="contact">Your name</label><input id="in-contact" data-k="contact" type="text" autocomplete="name"></div>
+    </div>
+    <div class="q"><div class="num">1</div><div class="field"><label for="in-q1" data-t="q1">How many employees will be on the system?</label><input id="in-q1" data-k="q1" type="text" inputmode="numeric" data-t-ph="ph1" placeholder="For example 45"></div></div>
+    <div class="q"><div class="num">2</div><div class="field"><label for="in-q2" data-t="q2">How many branches or sites, and in which countries?</label><input id="in-q2" data-k="q2" type="text" data-t-ph="ph2" placeholder="For example 2 branches in one country"></div></div>
+    <div class="q"><div class="num">3</div><div class="field"><label for="in-q3" data-t="q3">Which biometric scanner do you use (brand and model), and how many devices?</label><input id="in-q3" data-k="q3" type="text" data-t-ph="ph3" placeholder="For example ZKTeco, 3 devices"></div></div>
+    <div class="q"><div class="num">4</div><div class="field"><p class="qlabel" id="q4-label" data-t="q4">Which languages should the screens be in?</p>
+      <div class="chips" role="radiogroup" aria-labelledby="q4-label" data-k="q4">
+        <button type="button" class="chip" role="radio" aria-checked="false" data-v="a" data-t="q4a">Arabic</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-v="b" data-t="q4b">English</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-v="c" data-t="q4c">Both</button>
+      </div></div></div>
+    <div class="q"><div class="num">5</div><div class="field"><p class="qlabel" id="q5-label" data-t="q5">Who will log in?</p>
+      <div class="chips" role="radiogroup" aria-labelledby="q5-label" data-k="q5">
+        <button type="button" class="chip" role="radio" aria-checked="false" data-v="a" data-t="q5a">HR only</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-v="b" data-t="q5b">HR and managers</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-v="c" data-t="q5c">Every employee</button>
+      </div></div></div>
+    <div class="field extra"><label for="in-extra" data-t="extra">Anything else you need that is not on this list?</label><textarea id="in-extra" data-k="extra" rows="3"></textarea></div>
+  </section>
+</main>
+
+<section class="review" id="review">
+  <div class="wrap">
+    <h2 data-t="reviewTitle">Review and send</h2>
+    <p class="lead" data-t="reviewIntro">Check your choices, then send them back to us. Nothing is sent until you press a button below.</p>
+    <div class="status" id="status"><span id="statusText"></span><button class="btn btn-line" id="goNext" type="button" data-t="goNext">Go to the next one</button></div>
+    <div class="sum">
+      <div class="c-must" id="sum-must"><h3><span data-t="must">Must have</span><b>0</b></h3><ul></ul></div>
+      <div class="c-nice" id="sum-nice"><h3><span data-t="nice">Nice to have</span><b>0</b></h3><ul></ul></div>
+      <div class="c-no" id="sum-no"><h3><span data-t="no">Not needed</span><b>0</b></h3><ul></ul></div>
+    </div>
+    <div class="actions">
+      <a class="btn btn-brass btn-wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5"/><path d="M21 3l-6.5 18-4-7.5L3 9.5 21 3z"/></svg><span data-t="wa">Send on WhatsApp</span></a>
+      <button class="btn btn-line" id="share" type="button" hidden data-t="share">Share</button>
+      <button class="btn btn-line" id="copy" type="button" data-t="copy">Copy answers</button>
+      <button class="btn btn-line" id="pdf" type="button" data-t="pdf">Save as PDF</button>
+    </div>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    <textarea id="fallback" hidden readonly rows="8" aria-label="Answers"></textarea>
+    <div class="reset">
+      <button class="linkish" id="reset" type="button" data-t="reset">Start over</button>
+      <span id="resetAsk" hidden><span data-t="resetAsk">Clear every choice and answer?</span>
+        <button class="linkish strong" id="resetYes" type="button" data-t="resetYes">Yes, clear</button>
+        <button class="linkish" id="resetNo" type="button" data-t="resetNo">Keep my answers</button></span>
+      <span class="foot-note" data-t="foot">Your answers stay on this device until you send them.</span>
+    </div>
+  </div>
+</section>
+
+<section id="printout" aria-hidden="true"></section>
+
+<script>
+(() => {
+"use strict";
+
+// Put your WhatsApp number here (digits only, with country code, for example "201001234567")
+// to open your chat directly. Left empty, the client picks the chat in WhatsApp.
+const OWNER_WHATSAPP = "";
+const STORE_KEY = "employee-system-checklist.v1";
+const CHOICES = ["must", "nice", "no"];
+const WA_LIMIT = 6000; // longest encoded message put in a WhatsApp link before it is shortened
+
+// Each item: [id, English name, English description, Arabic name, Arabic description]
+const SECTIONS = [
+  { id: "core", en: "The core system", ar: "النظام الأساسي",
+    introEn: "These six are what you asked for, so they start as Must have.",
+    introAr: "هذه الستة هي ما طلبتموه، ولذلك تبدأ بقرار «ضروري».",
+    items: [
+      ["c1", "Employee file", "One record per employee: personal details, job title, department, start date, contacts and emergency contact.", "ملف الموظف", "سجل واحد لكل موظف: البيانات الشخصية، المسمى الوظيفي، القسم، تاريخ التعيين، بيانات الاتصال وجهة الاتصال في الطوارئ."],
+      ["c2", "Arrival time from the biometric scanner", "Reads every fingerprint or face scan and records the exact time each employee arrived.", "وقت الحضور من جهاز البصمة", "يقرأ كل بصمة إصبع أو بصمة وجه ويسجّل الوقت الدقيق لحضور كل موظف."],
+      ["c3", "Leaving time and hours worked", "Records the scan on the way out and totals the hours worked per day, week and month.", "وقت الانصراف وساعات العمل", "يسجّل البصمة عند الخروج ويجمع ساعات العمل لكل يوم وأسبوع وشهر."],
+      ["c4", "Salaries", "Each employee’s basic salary and pay date, with a monthly record of what was paid.", "الرواتب", "الراتب الأساسي وموعد الصرف لكل موظف، مع سجل شهري بما تم صرفه."],
+      ["c5", "Days off", "Annual leave taken and the balance left for each employee.", "أيام الإجازة", "الإجازة السنوية التي أخذها كل موظف والرصيد المتبقي له."],
+      ["c6", "Sick leave", "Sick days per employee, with the medical note attached.", "الإجازات المرضية", "أيام الإجازة المرضية لكل موظف، مع إرفاق التقرير الطبي."]
+    ] },
+  { id: "attendance", en: "Attendance and time", ar: "الحضور والوقت",
+    items: [
+      ["f1", "Late, early-leave and absence alerts", "Flags anyone who arrives late, leaves early or does not show up, and sends the manager a daily summary.", "تنبيهات التأخير والانصراف المبكر والغياب", "ينبّه إلى كل من يتأخر أو ينصرف مبكرًا أو يتغيّب، ويرسل للمدير ملخصًا يوميًا."],
+      ["f2", "Overtime", "Works out the hours beyond each shift and the pay rate for them, including weekends and public holidays.", "العمل الإضافي", "يحسب الساعات الزائدة عن كل وردية وأجرها، بما يشمل العطلات الأسبوعية والرسمية."],
+      ["f3", "Shifts and rota", "Plan who works which shift. Lateness is then judged against each person’s own shift.", "الورديات وجدول المناوبات", "تحديد من يعمل في أي وردية، ثم يُحسب التأخير وفق وردية كل موظف."],
+      ["f4", "Mobile check-in with location", "Staff working off-site check in from their phone, and the system records where they were.", "تسجيل الحضور من الهاتف مع تحديد الموقع", "الموظفون خارج المقر يسجّلون حضورهم من الهاتف، ويسجّل النظام مكان وجودهم."],
+      ["f5", "Missed-scan corrections", "An employee who forgot to scan requests a correction, and the manager approves or rejects it.", "تصحيح البصمات المنسية", "الموظف الذي نسي البصمة يطلب تصحيحًا، والمدير يوافق أو يرفض."]
+    ] },
+  { id: "leave", en: "Leave and time off", ar: "الإجازات",
+    items: [
+      ["f6", "Leave requests from the phone", "Employees request leave, the manager approves with one tap, and the balance updates itself.", "طلب الإجازة من الهاتف", "الموظف يطلب الإجازة، والمدير يوافق بضغطة واحدة، والرصيد يتحدّث تلقائيًا."],
+      ["f7", "All leave types", "Separate rules and balances for unpaid, maternity, bereavement, Hajj, compensatory and any other leave.", "كل أنواع الإجازات", "قواعد ورصيد مستقل لكل نوع: بدون راتب، الوضع، الوفاة، الحج، الإجازة التعويضية وغيرها."],
+      ["f8", "Team calendar", "Shows who is off on which day, with public holidays, so two key people are not away together.", "تقويم الفريق", "يُظهر من في إجازة في أي يوم، مع العطلات الرسمية، حتى لا يغيب موظفان أساسيان معًا."],
+      ["f9", "Carry-over and cash-out", "Sets what happens to unused days at year end: carried over, paid out or expired.", "ترحيل الرصيد أو صرفه نقدًا", "يحدّد مصير الأيام غير المستخدمة آخر السنة: تُرحَّل، أو تُصرف نقدًا، أو تسقط."]
+    ] },
+  { id: "payroll", en: "Payroll and money", ar: "الرواتب والمستحقات المالية",
+    items: [
+      ["f10", "Automatic payroll from attendance", "Builds each month’s pay from the scanner data: absence and lateness deducted, overtime added.", "احتساب الرواتب تلقائيًا من الحضور", "يُعدّ راتب كل شهر من بيانات جهاز البصمة: خصم الغياب والتأخير وإضافة العمل الإضافي."],
+      ["f11", "Payslips", "Each employee gets a monthly payslip as a PDF, on their phone or by email.", "قسائم الرواتب", "يحصل كل موظف على قسيمة راتب شهرية بصيغة PDF، على هاتفه أو بالبريد الإلكتروني."],
+      ["f12", "Allowances, bonuses and commissions", "Housing, transport and phone allowances, plus one-off bonuses and sales commissions.", "البدلات والمكافآت والعمولات", "بدلات السكن والمواصلات والهاتف، إضافة إلى المكافآت الاستثنائية وعمولات المبيعات."],
+      ["f13", "Advances and loans", "Records a salary advance or loan and deducts the instalments from pay automatically.", "السلف والقروض", "يسجّل السلفة أو القرض ويخصم الأقساط من الراتب تلقائيًا."],
+      ["f14", "End-of-service settlement", "Calculates gratuity, unused leave and final pay when someone leaves.", "تسوية نهاية الخدمة", "يحسب مكافأة نهاية الخدمة ورصيد الإجازات غير المستخدم والمستحقات النهائية عند ترك العمل."],
+      ["f15", "Bank file and legal deductions", "Produces the salary file the bank needs, and applies tax and social insurance under local law.", "ملف البنك والاستقطاعات القانونية", "يُصدر ملف الرواتب الذي يطلبه البنك، ويطبّق الضرائب والتأمينات الاجتماعية وفق القانون المحلي."],
+      ["f16", "Expense claims", "Employees submit receipts, the manager approves, and the amount is added to the next salary.", "مطالبات المصروفات", "الموظف يرفع الإيصالات، والمدير يوافق، ويُضاف المبلغ إلى الراتب التالي."]
+    ] },
+  { id: "records", en: "Employee records", ar: "سجلات الموظفين",
+    items: [
+      ["f17", "Documents with expiry reminders", "Stores passports, residency permits, visas, health cards and contracts, and warns before any of them expires.", "المستندات وتنبيهات انتهاء الصلاحية", "يحفظ جوازات السفر والإقامات والتأشيرات والبطاقات الصحية والعقود، وينبّه قبل انتهاء أي منها."],
+      ["f18", "Company assets", "Tracks what each employee holds (laptop, phone, uniform, keys, car) and what to collect when they leave.", "عُهد الشركة", "يتتبّع ما في عهدة كل موظف (حاسوب، هاتف، زي، مفاتيح، سيارة) وما يجب استلامه منه عند المغادرة."],
+      ["f19", "Job and salary history", "A dated record of every promotion, raise, transfer and title change.", "السجل الوظيفي وسجل الراتب", "سجل مؤرَّخ بكل ترقية وزيادة ونقل وتغيير في المسمى الوظيفي."]
+    ] },
+  { id: "hiring", en: "Hiring, performance and development", ar: "التوظيف والأداء والتطوير",
+    items: [
+      ["f20", "Recruitment", "Tracks open positions, applicants, CVs, interviews and offers in one place.", "التوظيف", "يتابع الوظائف الشاغرة والمتقدمين والسير الذاتية والمقابلات وعروض العمل في مكان واحد."],
+      ["f21", "Joining and leaving checklists", "Step-by-step lists for a new hire’s first days, and for clearance when someone leaves.", "قوائم الالتحاق وإخلاء الطرف", "قوائم بخطوات الأيام الأولى للموظف الجديد، وخطوات إخلاء الطرف عند ترك العمل."],
+      ["f22", "Performance reviews", "Sets goals for each employee and runs reviews on a schedule, with the scores kept on file.", "تقييم الأداء", "يحدّد أهدافًا لكل موظف ويُجري التقييمات في مواعيد دورية، مع حفظ الدرجات في ملفه."],
+      ["f23", "Training and certificates", "Records courses and licences per employee, with a reminder before a certificate expires.", "التدريب والشهادات", "يسجّل الدورات والتراخيص لكل موظف، وينبّه قبل انتهاء أي شهادة."],
+      ["f24", "Warnings and disciplinary record", "Logs verbal and written warnings with the date and reason, acknowledged by the employee.", "الإنذارات والسجل التأديبي", "يسجّل الإنذارات الشفهية والكتابية مع التاريخ والسبب، وإقرار الموظف بالاطلاع عليها."]
+    ] },
+  { id: "app", en: "Employee app and communication", ar: "تطبيق الموظف والتواصل",
+    items: [
+      ["f25", "Employee self-service app", "Employees see their own attendance, leave balance, payslips and requests on their phone.", "تطبيق الخدمة الذاتية للموظف", "يرى الموظف حضوره ورصيد إجازاته وقسائم راتبه وطلباته على هاتفه."],
+      ["f26", "HR letters on request", "Salary certificates, employment letters and experience letters, generated on the company letterhead.", "خطابات الموارد البشرية عند الطلب", "شهادات الراتب وخطابات التعريف بالعمل وشهادات الخبرة، تُصدر على ورق الشركة الرسمي."],
+      ["f27", "Announcements", "Sends news, policy updates and reminders to all staff or one department, and shows who has read them.", "الإعلانات", "يرسل الأخبار وتحديثات اللوائح والتذكيرات لكل الموظفين أو لقسم واحد، ويُظهر من قرأها."]
+    ] },
+  { id: "management", en: "Management, reports and control", ar: "الإدارة والتقارير والتحكم",
+    items: [
+      ["f28", "Dashboard and reports", "Headcount, attendance rate, payroll cost, overtime and leave at a glance, with export to Excel and PDF.", "لوحة المتابعة والتقارير", "عدد الموظفين ونسبة الحضور وتكلفة الرواتب والعمل الإضافي والإجازات في نظرة واحدة، مع التصدير إلى Excel و PDF."],
+      ["f29", "Roles and permissions", "Controls who sees what, so salaries are visible only to the people you choose.", "الأدوار والصلاحيات", "يتحكم في من يرى ماذا، فلا تظهر الرواتب إلا لمن تختارونهم."],
+      ["f30", "WhatsApp and email notifications", "Sends approvals, reminders and alerts to managers and staff by WhatsApp, email or SMS.", "إشعارات واتساب والبريد الإلكتروني", "يرسل الموافقات والتذكيرات والتنبيهات للمديرين والموظفين عبر واتساب أو البريد الإلكتروني أو الرسائل النصية."]
+    ] }
+];
+
+const T = {
+  en: {
+    title: "Employee system: feature selection",
+    brand: "Feature selection",
+    barOf: " of 36 decided",
+    review: "Review and send", reviewShort: "Send",
+    eyebrow: "Employee management system",
+    h1: "Choose what your employee system will do.",
+    lead: "Mark each of the 36 features below, answer five short questions, then send your choices back to us. It takes about ten minutes.",
+    step1: "Choose", step1d: "Must have, Nice to have or Not needed, for each feature.",
+    step2: "Answer", step2d: "Five questions that set the size of the system.",
+    step3: "Send", step3d: "One tap sends your choices back by WhatsApp.",
+    start: "Start choosing",
+    saved: "Your progress saves on this device as you go.",
+    decided: "decided",
+    must: "Must have", nice: "Nice to have", no: "Not needed", none: "Undecided",
+    secCount: "{a} of {b}",
+    addNote: "Add a note", notePh: "Anything we should know about this one?", noteFor: "Note on: {name}",
+    detailsTitle: "Details we need from you",
+    detailsIntro: "These five answers set the size of the system.",
+    company: "Company name", contact: "Your name",
+    q1: "How many employees will be on the system?",
+    q2: "How many branches or sites, and in which countries?",
+    q3: "Which biometric scanner do you use (brand and model), and how many devices?",
+    q4: "Which languages should the screens be in?", q4a: "Arabic", q4b: "English", q4c: "Both",
+    q5: "Who will log in?", q5a: "HR only", q5b: "HR and managers", q5c: "Every employee",
+    ph1: "For example 45", ph2: "For example 2 branches in one country", ph3: "For example ZKTeco, 3 devices",
+    extra: "Anything else you need that is not on this list?",
+    reviewTitle: "Review and send",
+    reviewIntro: "Check your choices, then send them back to us. Nothing is sent until you press a button below.",
+    pending: "Still undecided: {n}", goNext: "Go to the next one",
+    allDone: "All 36 features decided. Ready to send.",
+    empty: "None yet",
+    wa: "Send on WhatsApp", share: "Share", copy: "Copy answers", pdf: "Save as PDF",
+    waDone: "WhatsApp is opening with your answers ready. Choose our chat and press send.",
+    copied: "Copied. Paste it into a WhatsApp or email message to us.",
+    copyFail: "Could not copy automatically. Select the text below and copy it.",
+    reset: "Start over", resetAsk: "Clear every choice and answer?", resetYes: "Yes, clear", resetNo: "Keep my answers",
+    foot: "Your answers stay on this device until you send them.",
+    msgTitle: "Employee system: our feature choices",
+    msgCompany: "Company", msgContact: "Contact", msgDetails: "Details", msgNote: "Note", msgExtra: "Anything else",
+    mEmployees: "Employees", mBranches: "Branches and countries", mScanner: "Biometric scanner", mLanguages: "Screen languages", mLogin: "Who logs in",
+    msgHint: "Numbers refer to the feature checklist. C1 to C6 are the core features.",
+    colFeature: "Feature", colDecision: "Decision", colNote: "Note"
+  },
+  ar: {
+    title: "نظام الموظفين: اختيار الخصائص",
+    brand: "اختيار الخصائص",
+    barOf: " من 36",
+    review: "المراجعة والإرسال", reviewShort: "إرسال",
+    eyebrow: "نظام إدارة الموظفين",
+    h1: "اختاروا ما سيقدّمه نظام موظفيكم.",
+    lead: "حدّدوا قراركم في كل خاصية من الخصائص الـ36 أدناه، وأجيبوا عن خمسة أسئلة قصيرة، ثم أرسلوا اختياراتكم إلينا. يستغرق ذلك نحو عشر دقائق.",
+    step1: "اختاروا", step1d: "ضروري، يُفضَّل، أو غير مطلوب، لكل خاصية.",
+    step2: "أجيبوا", step2d: "خمسة أسئلة تحدّد حجم النظام.",
+    step3: "أرسلوا", step3d: "ضغطة واحدة ترسل اختياراتكم عبر واتساب.",
+    start: "ابدأوا الاختيار",
+    saved: "يُحفظ تقدّمكم على هذا الجهاز تلقائيًا.",
+    decided: "تم تحديدها",
+    must: "ضروري", nice: "يُفضَّل", no: "غير مطلوب", none: "لم يُحدَّد",
+    secCount: "{a} من {b}",
+    addNote: "إضافة ملاحظة", notePh: "هل من تفاصيل تخص هذه الخاصية؟", noteFor: "ملاحظة على: {name}",
+    detailsTitle: "بيانات نحتاجها منكم",
+    detailsIntro: "هذه الإجابات الخمس تحدّد حجم النظام.",
+    company: "اسم الشركة", contact: "اسمكم",
+    q1: "كم عدد الموظفين الذين سيُسجَّلون في النظام؟",
+    q2: "كم عدد الفروع أو المواقع، وفي أي دول؟",
+    q3: "ما جهاز البصمة الذي تستخدمونه (الماركة والموديل)، وكم عدد الأجهزة؟",
+    q4: "بأي لغة تريدون شاشات النظام؟", q4a: "العربية", q4b: "الإنجليزية", q4c: "كلتاهما",
+    q5: "من سيدخل إلى النظام؟", q5a: "الموارد البشرية فقط", q5b: "الموارد البشرية والمديرون", q5c: "كل الموظفين",
+    ph1: "مثال: 45", ph2: "مثال: فرعان في دولة واحدة", ph3: "مثال: ZKTeco، 3 أجهزة",
+    extra: "هل تحتاجون شيئًا آخر غير مذكور في هذه القائمة؟",
+    reviewTitle: "المراجعة والإرسال",
+    reviewIntro: "راجعوا اختياراتكم ثم أرسلوها إلينا. لا يُرسَل شيء قبل أن تضغطوا أحد الأزرار أدناه.",
+    pending: "لم يُحدَّد بعد: {n}", goNext: "انتقلوا إلى التالية",
+    allDone: "تم تحديد الخصائص الـ36 كلها. جاهزة للإرسال.",
+    empty: "لا شيء بعد",
+    wa: "إرسال عبر واتساب", share: "مشاركة", copy: "نسخ الإجابات", pdf: "حفظ بصيغة PDF",
+    waDone: "يُفتح واتساب الآن وإجاباتكم جاهزة. اختاروا محادثتنا واضغطوا إرسال.",
+    copied: "تم النسخ. الصقوها في رسالة واتساب أو بريد إلكتروني إلينا.",
+    copyFail: "تعذّر النسخ تلقائيًا. حدّدوا النص أدناه وانسخوه.",
+    reset: "البدء من جديد", resetAsk: "هل تريدون مسح كل الاختيارات والإجابات؟", resetYes: "نعم، امسحوها", resetNo: "أبقوا إجاباتي",
+    foot: "تبقى إجاباتكم على هذا الجهاز إلى أن ترسلوها.",
+    msgTitle: "نظام الموظفين: اختياراتنا من الخصائص",
+    msgCompany: "الشركة", msgContact: "جهة الاتصال", msgDetails: "البيانات", msgNote: "ملاحظة", msgExtra: "طلبات أخرى",
+    mEmployees: "عدد الموظفين", mBranches: "الفروع والدول", mScanner: "جهاز البصمة", mLanguages: "لغة الشاشات", mLogin: "من يدخل النظام",
+    msgHint: "الأرقام تشير إلى قائمة الخصائص، و C1 إلى C6 هي الخصائص الأساسية.",
+    colFeature: "الخاصية", colDecision: "القرار", colNote: "ملاحظة"
+  }
+};
+
+// ---------- data ----------
+const ITEMS = [];
+const BYID = {};
+SECTIONS.forEach(sec => {
+  sec.items = sec.items.map(([id, en, enD, ar, arD]) => {
+    const core = id[0] === "c";
+    const n = Number(id.slice(1));
+    const it = { id, sec: sec.id, short: core ? "C" + n : String(n), label: core ? "C" + n : String(n).padStart(2, "0"),
+      en: { name: en, desc: enD }, ar: { name: ar, desc: arD }, angle: 0 };
+    ITEMS.push(it); BYID[id] = it;
+    return it;
+  });
+});
+const ANSWER_KEYS = ["company", "contact", "q1", "q2", "q3", "q4", "q5", "extra"];
+
+// ---------- state ----------
+const blankState = () => ({
+  lang: "en",
+  choice: { c1: "must", c2: "must", c3: "must", c4: "must", c5: "must", c6: "must" },
+  note: {},
+  ans: { company: "", contact: "", q1: "", q2: "", q3: "", q4: "", q5: "", extra: "" }
+});
+let state = blankState();
+let storageOK = false;
+let savedLang = null;
+
+function load() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    storageOK = true;
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (!d || typeof d !== "object") return;
+    if (d.lang === "ar" || d.lang === "en") savedLang = d.lang;
+    if (d.choice && typeof d.choice === "object") {
+      state.choice = {};
+      for (const it of ITEMS) if (CHOICES.includes(d.choice[it.id])) state.choice[it.id] = d.choice[it.id];
+    }
+    if (d.note && typeof d.note === "object") {
+      for (const it of ITEMS) if (typeof d.note[it.id] === "string" && d.note[it.id]) state.note[it.id] = d.note[it.id];
+    }
+    if (d.ans && typeof d.ans === "object") {
+      for (const k of ANSWER_KEYS) if (typeof d.ans[k] === "string") state.ans[k] = d.ans[k];
+    }
+  } catch (e) { /* storage is unavailable or the saved copy is unreadable: start fresh */ }
+}
+let saveTimer = 0;
+function saveNow() {
+  clearTimeout(saveTimer);
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* no storage: keep working in memory */ }
+}
+function save() { clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, 250); }
+
+// ---------- helpers ----------
+const $ = s => document.querySelector(s);
+const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function t(key, vars) {
+  let s = T[state.lang][key];
+  if (s === undefined) s = T.en[key];
+  if (s === undefined) return key;
+  if (vars) for (const k in vars) s = s.replace("{" + k + "}", vars[k]);
+  return s;
+}
+function replay(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+
+// ---------- elements ----------
+const listEl = $("#list"), dialEl = $("#dial"), dialSvg = $("#dialSvg"), ticksG = $("#ticks"), ptrEl = $("#ptr");
+const dialN = $("#dialN"), barN = $("#barN"), progressEl = $("#progress"), langEl = $("#lang");
+const reviewEl = $("#review"), statusEl = $("#status"), statusText = $("#statusText"), goNextBtn = $("#goNext");
+const waEl = $("#wa"), toastEl = $("#toast"), fallbackEl = $("#fallback");
+const legendEl = { must: $("#lg-must"), nice: $("#lg-nice"), no: $("#lg-no") };
+const tickEl = {};
+
+// ---------- static text ----------
+function applyStatic() {
+  const html = document.documentElement;
+  html.lang = state.lang;
+  html.dir = state.lang === "ar" ? "rtl" : "ltr";
+  document.title = t("title");
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll("[data-t-ph]").forEach(el => { el.placeholder = t(el.dataset.tPh); });
+  langEl.dataset.lang = state.lang;
+  langEl.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
+}
+
+// ---------- dial ----------
+function buildDial() {
+  const NS = "http://www.w3.org/2000/svg";
+  const gap = 6, step = (360 - gap * SECTIONS.length) / ITEMS.length;
+  let a = -90 + gap / 2, i = 0;
+  const at = (deg, r) => {
+    const rad = deg * Math.PI / 180;
+    return (200 + r * Math.cos(rad)).toFixed(2) + " " + (200 + r * Math.sin(rad)).toFixed(2);
+  };
+  SECTIONS.forEach(sec => {
+    sec.items.forEach(it => {
+      const deg = a + step / 2;
+      it.angle = deg;
+      const tick = document.createElementNS(NS, "path");
+      tick.setAttribute("class", "tick");
+      tick.setAttribute("d", "M" + at(deg, 184) + "L" + at(deg, 150));
+      tick.setAttribute("pathLength", "100");
+      tick.style.setProperty("--i", i);
+      const hit = document.createElementNS(NS, "path");
+      hit.setAttribute("class", "hit");
+      hit.setAttribute("d", "M" + at(deg, 192) + "L" + at(deg, 138));
+      hit.dataset.id = it.id;
+      ticksG.append(tick, hit);
+      tickEl[it.id] = tick;
+      a += step; i++;
+    });
+    a += gap;
+  });
+}
+function peek(id) {
+  const it = BYID[id];
+  $("#pkNum").textContent = it.label;
+  $("#pkName").textContent = it[state.lang].name;
+  $("#pkState").textContent = t(state.choice[id] || "none");
+  dialEl.classList.add("peeking");
+  tickEl[id].classList.add("hov");
+}
+function unpeek(id) {
+  dialEl.classList.remove("peeking");
+  if (tickEl[id]) tickEl[id].classList.remove("hov");
+}
+
+// ---------- feature list ----------
+function rowHTML(it) {
+  const name = it[state.lang].name, v = state.choice[it.id] || "", note = state.note[it.id] || "";
+  const open = note !== "";
+  return `<article class="row" id="row-${it.id}" data-id="${it.id}"${v ? ` data-v="${v}"` : ""}>
+  <div class="num">${it.label}</div>
+  <div class="txt">
+    <h3 class="name">${esc(name)}</h3>
+    <p class="desc">${esc(it[state.lang].desc)}</p>
+    <button class="note-btn" type="button" aria-expanded="${open}" aria-controls="notewrap-${it.id}">${esc(t("addNote"))}</button>
+    <div class="note-wrap${open ? " open" : ""}" id="notewrap-${it.id}"><div><textarea id="note-${it.id}" rows="2" placeholder="${esc(t("notePh"))}" aria-label="${esc(t("noteFor", { name }))}">${esc(note)}</textarea></div></div>
+  </div>
+  <div class="seg" role="radiogroup" aria-label="${esc(name)}"${v ? ` data-v="${v}"` : ""}>
+    <span class="thumb" aria-hidden="true"></span>
+    ${CHOICES.map(k => `<button type="button" role="radio" data-v="${k}" aria-checked="${v === k}">${esc(t(k))}</button>`).join("")}
+  </div>
+</article>`;
+}
+function renderList() {
+  listEl.innerHTML = SECTIONS.map(sec => {
+    const intro = state.lang === "ar" ? sec.introAr : sec.introEn;
+    return `<section class="sec" id="sec-${sec.id}">
+  <div class="sec-head"><h2>${esc(sec[state.lang])}</h2><span class="sec-count"><span class="sc-txt"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg></span></div>
+  ${intro ? `<p class="sec-intro">${esc(intro)}</p>` : ""}
+  ${sec.items.map(rowHTML).join("")}
+</section>`;
+  }).join("");
+}
+function syncRow(id) {
+  const row = document.getElementById("row-" + id);
+  if (!row) return null;
+  const seg = row.querySelector(".seg"), v = state.choice[id];
+  if (v) { row.dataset.v = v; seg.dataset.v = v; } else { delete row.dataset.v; delete seg.dataset.v; }
+  seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-checked", String(b.dataset.v === v)));
+  return row;
+}
+function choose(id, v) {
+  if (state.choice[id] === v) delete state.choice[id]; else state.choice[id] = v;
+  const row = syncRow(id);
+  if (row) replay(row, "pulse");
+  refresh();
+  save();
+}
+function nextUndecided() { return ITEMS.find(it => !state.choice[it.id]) || null; }
+function jumpTo(id) {
+  const row = document.getElementById("row-" + id);
+  if (!row) return;
+  row.classList.add("revealed");
+  row.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  replay(row, "flash");
+  const b = row.querySelector(".seg button");
+  if (b) setTimeout(() => b.focus({ preventScroll: true }), reduceMotion ? 0 : 500);
+}
+
+// ---------- everything that depends on the choices ----------
+let lastDecided = -1, wasComplete = null;
+function refresh() {
+  const counts = { must: 0, nice: 0, no: 0 };
+  let decided = 0;
+  for (const it of ITEMS) {
+    const v = state.choice[it.id], tk = tickEl[it.id];
+    if (v) { counts[v]++; decided++; tk.dataset.v = v; } else delete tk.dataset.v;
+  }
+  const next = nextUndecided(), complete = !next;
+
+  if (decided !== lastDecided) {
+    dialN.textContent = decided;
+    barN.textContent = decided;
+    if (lastDecided !== -1) replay(dialN, "bump");
+    lastDecided = decided;
+  }
+  CHOICES.forEach(k => { legendEl[k].textContent = counts[k]; });
+  progressEl.style.setProperty("--p", (decided / ITEMS.length).toFixed(4));
+  dialSvg.setAttribute("aria-label", decided + " / " + ITEMS.length);
+  if (next) ptrEl.style.setProperty("--a", (next.angle + 90).toFixed(2) + "deg");
+  dialEl.classList.toggle("complete", complete);
+  if (wasComplete === false && complete) replay(dialEl, "gleam");
+  wasComplete = complete;
+
+  for (const sec of SECTIONS) {
+    const el = document.getElementById("sec-" + sec.id);
+    if (!el) continue;
+    const done = sec.items.filter(it => state.choice[it.id]).length;
+    el.querySelector(".sc-txt").textContent = t("secCount", { a: done, b: sec.items.length });
+    el.classList.toggle("done", done === sec.items.length);
+  }
+
+  for (const k of CHOICES) {
+    const box = $("#sum-" + k), list = ITEMS.filter(it => state.choice[it.id] === k);
+    box.querySelector("b").textContent = list.length;
+    box.querySelector("ul").innerHTML = list.length
+      ? list.map(it => `<li><span class="n">${it.label}</span><span>${esc(it[state.lang].name)}</span></li>`).join("")
+      : `<li class="empty">${esc(t("empty"))}</li>`;
+  }
+  statusEl.classList.toggle("ok", complete);
+  statusText.textContent = complete ? t("allDone") : t("pending", { n: ITEMS.length - decided });
+  goNextBtn.hidden = complete;
+  reviewEl.classList.toggle("ready", complete);
+  scheduleLinks();
+}
+
+// ---------- the message that goes back ----------
+// level 0: every name. level 1: names for Must have and Nice to have, numbers for the rest. level 2: numbers only.
+function buildText(opts) {
+  const o = Object.assign({ bold: false, level: 0 }, opts);
+  const L = state.lang, B = s => (o.bold ? "*" + s + "*" : s), out = [B(t("msgTitle"))];
+  const a = state.ans;
+  if (a.company.trim()) out.push(t("msgCompany") + ": " + a.company.trim());
+  if (a.contact.trim()) out.push(t("msgContact") + ": " + a.contact.trim());
+  for (const k of ["must", "nice", "no", ""]) {
+    const list = ITEMS.filter(it => (state.choice[it.id] || "") === k);
+    if (!list.length) continue;
+    out.push("", B(t(k || "none") + " (" + list.length + ")"));
+    const named = o.level === 0 || (o.level === 1 && (k === "must" || k === "nice"));
+    if (!named) out.push(list.map(it => it.short).join(", "));
+    for (const it of list) {
+      const note = (state.note[it.id] || "").trim();
+      if (named) out.push(it.short + ". " + it[L].name);
+      if (note) out.push((named ? "   " : it.short + " ") + t("msgNote") + ": " + note);
+    }
+  }
+  const details = [["mEmployees", "q1"], ["mBranches", "q2"], ["mScanner", "q3"], ["mLanguages", "q4"], ["mLogin", "q5"]]
+    .map(([label, key]) => {
+      let v = a[key].trim();
+      if ((key === "q4" || key === "q5") && v) v = t(key + v);
+      return v ? t(label) + ": " + v : "";
+    }).filter(Boolean);
+  if (details.length) out.push("", B(t("msgDetails")), ...details);
+  if (a.extra.trim()) out.push("", B(t("msgExtra")), a.extra.trim());
+  if (o.level > 0) out.push("", t("msgHint"));
+  return out.join("\n");
+}
+function updateLinks() {
+  let enc = "";
+  for (let level = 0; level < 3; level++) {
+    enc = encodeURIComponent(buildText({ bold: true, level }));
+    if (enc.length <= WA_LIMIT) break;
+  }
+  waEl.href = "https://wa.me/" + OWNER_WHATSAPP.replace(/\D/g, "") + "?text=" + enc;
+}
+let linkTimer = 0;
+function scheduleLinks() { clearTimeout(linkTimer); linkTimer = setTimeout(updateLinks, 300); }
+function toast(msg) { toastEl.textContent = msg; }
+
+function renderPrintout() {
+  const L = state.lang, a = state.ans;
+  const date = new Date().toLocaleDateString(L === "ar" ? "ar-EG-u-nu-latn" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const meta = [a.company.trim(), a.contact.trim(), date].filter(Boolean).map(esc).join(" · ");
+  const rows = ITEMS.map(it => `<tr><td>${it.short}</td><td>${esc(it[L].name)}</td><td class="d">${esc(t(state.choice[it.id] || "none"))}</td><td>${esc(state.note[it.id] || "")}</td></tr>`).join("");
+  const details = [["q1", a.q1], ["q2", a.q2], ["q3", a.q3], ["q4", a.q4 && t("q4" + a.q4)], ["q5", a.q5 && t("q5" + a.q5)]]
+    .map(([k, v]) => `<tr><td>${esc(t(k))}</td><td class="d">${esc((v || "").trim() || "-")}</td></tr>`).join("");
+  $("#printout").innerHTML = `<h1>${esc(t("msgTitle"))}</h1><p class="meta">${meta}</p>
+<table><thead><tr><th>#</th><th>${esc(t("colFeature"))}</th><th>${esc(t("colDecision"))}</th><th>${esc(t("colNote"))}</th></tr></thead><tbody>${rows}</tbody></table>
+<h2>${esc(t("detailsTitle"))}</h2><table><tbody>${details}</tbody></table>
+${a.extra.trim() ? `<h2>${esc(t("msgExtra"))}</h2><p>${esc(a.extra.trim()).replace(/\n/g, "<br>")}</p>` : ""}`;
+}
+
+// ---------- answers ----------
+function populateAnswers() {
+  document.querySelectorAll("input[data-k],textarea[data-k]").forEach(el => { el.value = state.ans[el.dataset.k] || ""; });
+  document.querySelectorAll(".chips").forEach(g => {
+    g.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-checked", String(state.ans[g.dataset.k] === c.dataset.v)));
+  });
+}
+
+// ---------- language ----------
+function setLang(lang) {
+  if (lang === state.lang) return;
+  const run = () => { state.lang = lang; applyStatic(); renderList(); lastDecided = -1; refresh(); };
+  if (document.startViewTransition && !reduceMotion) document.startViewTransition(run); else run();
+  try { history.replaceState(null, "", lang === "ar" ? "#ar" : location.pathname + location.search); } catch (e) { /* file pages may refuse: the language still switches */ }
+  save();
+}
+
+// ---------- scroll reveal ----------
+function armReveal() {
+  if (reduceMotion || !("IntersectionObserver" in window)) return;
+  const vh = window.innerHeight;
+  const io = new IntersectionObserver(entries => {
+    for (const en of entries) if (en.isIntersecting) { en.target.classList.add("revealed"); io.unobserve(en.target); }
+  }, { rootMargin: "0px 0px -6% 0px" });
+  document.querySelectorAll(".row,.sec-head,.q").forEach(el => {
+    if (el.getBoundingClientRect().top > vh) { el.classList.add("will-reveal"); io.observe(el); }
+  });
+}
+
+// ---------- events ----------
+listEl.addEventListener("click", e => {
+  const b = e.target.closest(".seg button");
+  if (b) { choose(b.closest(".row").dataset.id, b.dataset.v); return; }
+  const nb = e.target.closest(".note-btn");
+  if (nb) {
+    const wrap = document.getElementById(nb.getAttribute("aria-controls"));
+    const open = !wrap.classList.contains("open");
+    wrap.classList.toggle("open", open);
+    nb.setAttribute("aria-expanded", String(open));
+    if (open) setTimeout(() => wrap.querySelector("textarea").focus({ preventScroll: true }), 60);
+  }
+});
+listEl.addEventListener("keydown", e => {
+  const b = e.target.closest(".seg button");
+  if (!b) return;
+  let d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+  if (!d) return;
+  if (document.documentElement.dir === "rtl" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) d = -d;
+  e.preventDefault();
+  const btns = Array.from(b.parentElement.querySelectorAll("button"));
+  const n = btns[(btns.indexOf(b) + d + btns.length) % btns.length];
+  n.focus();
+  const id = b.closest(".row").dataset.id;
+  if (state.choice[id] !== n.dataset.v) choose(id, n.dataset.v);
+});
+listEl.addEventListener("input", e => {
+  const ta = e.target;
+  if (ta.tagName !== "TEXTAREA" || !ta.id.startsWith("note-")) return;
+  const id = ta.id.slice(5);
+  if (ta.value.trim()) state.note[id] = ta.value; else delete state.note[id];
+  save(); scheduleLinks();
+});
+
+$("#details").addEventListener("input", e => {
+  const k = e.target.dataset.k;
+  if (!k) return;
+  state.ans[k] = e.target.value;
+  save(); scheduleLinks();
+});
+$("#details").addEventListener("click", e => {
+  const c = e.target.closest(".chip");
+  if (!c) return;
+  const g = c.parentElement, k = g.dataset.k;
+  state.ans[k] = state.ans[k] === c.dataset.v ? "" : c.dataset.v;
+  g.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-checked", String(state.ans[k] === x.dataset.v)));
+  save(); scheduleLinks();
+});
+
+let peeked = null;
+ticksG.addEventListener("pointerover", e => {
+  if (e.pointerType !== "mouse" || !e.target.dataset.id) return;
+  if (peeked) unpeek(peeked);
+  peeked = e.target.dataset.id; peek(peeked);
+});
+ticksG.addEventListener("pointerout", e => {
+  if (peeked && e.target.dataset.id === peeked) { unpeek(peeked); peeked = null; }
+});
+ticksG.addEventListener("click", e => { if (e.target.dataset.id) jumpTo(e.target.dataset.id); });
+
+langEl.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setLang(b.dataset.lang); });
+$("#start").addEventListener("click", () => { const n = nextUndecided(); jumpTo(n ? n.id : ITEMS[0].id); });
+goNextBtn.addEventListener("click", () => { const n = nextUndecided(); if (n) jumpTo(n.id); });
+$("#toReview").addEventListener("click", e => {
+  e.preventDefault();
+  reviewEl.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+});
+
+waEl.addEventListener("pointerdown", updateLinks);
+waEl.addEventListener("focus", updateLinks);
+waEl.addEventListener("click", () => { updateLinks(); toast(t("waDone")); });
+$("#copy").addEventListener("click", async () => {
+  const text = buildText();
+  try {
+    await navigator.clipboard.writeText(text);
+    fallbackEl.hidden = true;
+    toast(t("copied"));
+  } catch (err) {
+    fallbackEl.hidden = false;
+    fallbackEl.value = text;
+    fallbackEl.focus(); fallbackEl.select();
+    toast(t("copyFail"));
+  }
+});
+if (navigator.share) {
+  const shareBtn = $("#share");
+  shareBtn.hidden = false;
+  shareBtn.addEventListener("click", () => {
+    navigator.share({ title: t("msgTitle"), text: buildText() }).catch(() => { /* the person closed the share sheet */ });
+  });
+}
+$("#pdf").addEventListener("click", () => { renderPrintout(); window.print(); });
+
+const resetAsk = $("#resetAsk");
+$("#reset").addEventListener("click", () => { resetAsk.hidden = false; $("#resetNo").focus(); });
+$("#resetNo").addEventListener("click", () => { resetAsk.hidden = true; });
+$("#resetYes").addEventListener("click", () => {
+  const lang = state.lang;
+  state = blankState(); state.lang = lang;
+  resetAsk.hidden = true;
+  renderList(); populateAnswers(); toast(""); fallbackEl.hidden = true;
+  lastDecided = -1; refresh(); saveNow();
+  window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+});
+
+window.addEventListener("hashchange", () => {
+  if (location.hash === "#ar") setLang("ar"); else if (location.hash === "#en") setLang("en");
+});
+window.addEventListener("pagehide", saveNow);
+document.addEventListener("visibilitychange", () => { if (document.hidden) saveNow(); });
+
+// ---------- start ----------
+load();
+const hashLang = location.hash === "#ar" ? "ar" : location.hash === "#en" ? "en" : null;
+state.lang = hashLang || savedLang || ((navigator.language || "").toLowerCase().startsWith("ar") ? "ar" : "en");
+applyStatic();
+buildDial();
+renderList();
+populateAnswers();
+if (!storageOK) $("#savedNote").hidden = true;
+ptrEl.style.setProperty("--a", "-50deg");
+refresh();
+const settle = nextUndecided();
+if (settle) {
+  ptrEl.style.setProperty("--a", "-50deg");
+  requestAnimationFrame(() => requestAnimationFrame(() => ptrEl.style.setProperty("--a", (settle.angle + 90).toFixed(2) + "deg")));
+}
+updateLinks();
+armReveal();
+})();
+</script>
+</body>
+</html>
