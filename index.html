@@ -6,34 +6,36 @@
 <title>Employee system: feature selection</title>
 <meta name="description" content="Choose what your employee system will do. 36 features, five short questions, about ten minutes.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0d2a22">
+<meta name="theme-color" content="#0c2744">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Employee system: feature selection">
 <meta property="og:description" content="Choose what your employee system will do. 36 features, five short questions, about ten minutes.">
-<meta property="og:image" content="https://iyahe.github.io/employee-system-checklist/og.png">
+<meta property="og:image" content="https://iyahe.github.io/employee-system-checklist/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230d2a22'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23c9a35c' stroke-width='3.2' stroke-dasharray='2.2 2.5'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-190 -190 380 380'%3E%3Crect x='-190' y='-190' width='380' height='380' rx='84' fill='%230c2744'/%3E%3Cpath fill='%23dbb158' d='M-21.76 13.08L53.19 -61.87L9 -106.07L-97.07 0L9 106.07L85.37 29.7L103.05 47.38L9 141.42L-132.42 0L9 -141.42L88.55 -61.87L-4.08 30.76ZM93.15 21.92L110.82 4.24L128.5 21.92L110.82 39.6Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Layout: a dark green watch-dial hero that tracks all 36 decisions, over a porcelain ledger of feature rows, closed by a dark review band. */
-  --dial:#0d2a22;            /* dial green: hero, top bar, review band */
+  /* Layout: a navy watch-dial hero that tracks all 36 decisions, over an ivory ledger of feature rows, closed by a navy review band. */
+  --dial:#0c2744;            /* navy: top bar, hero, review band */
+  --dial-hi:#0f2e50;         /* the lighter corner of the logo's navy */
+  --dial-deep:#091f36;       /* the darker corner */
   --dial-line:rgba(235,230,214,.16);
-  --bone:#ebe6d6;            /* text on dial green */
+  --bone:#ebe6d6;            /* text on navy */
   --bone-dim:rgba(235,230,214,.66);
-  --brass:#c9a35c;           /* accent on dial green */
-  --brass-deep:#7d5d1f;      /* accent on porcelain */
-  --paper:#f1f2ec;           /* porcelain page */
-  --card:#fafaf6;
-  --rule:#d6dacf;
-  --ink:#13241d;
-  --ink-2:#51615a;
-  --nice:#e9dcb9;
-  --no:#dfe2da;
+  --brass:#dbb158;           /* logo gold: accent on navy */
+  --brass-deep:#7d5d1f;      /* gold accent on ivory */
+  --paper:#f3f1ea;           /* ivory page */
+  --card:#fbfaf6;
+  --rule:#d9d8cf;
+  --ink:#0e1f36;
+  --ink-2:#4d5a6c;
+  --nice:#ecdcb0;
+  --no:#dee0df;
   --display:"Bodoni Moda","Amiri","Bodoni 72",Didot,"Times New Roman",serif;
   --body:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
   --ease:cubic-bezier(.22,.8,.24,1);
@@ -58,7 +60,7 @@ button,input,textarea{font:inherit;color:inherit}
 .bar-in{display:flex;align-items:center;gap:14px;height:58px}
 .brand{display:flex;align-items:center;gap:10px;font:500 .76rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
 [dir=rtl] .brand{font-size:.98rem}
-.brand svg{width:22px;height:22px;flex:none}
+.brand svg{width:26px;height:26px;flex:none}
 .bar-count{margin-inline-start:auto;font-size:.86rem;color:var(--bone-dim);font-variant-numeric:tabular-nums;white-space:nowrap}
 .bar-count b{color:var(--bone);font-weight:600}
 .bc-short{display:none}
@@ -76,7 +78,7 @@ button,input,textarea{font:inherit;color:inherit}
 .btn-brass{background:var(--brass);color:var(--dial)}
 .btn-line{border-color:rgba(235,230,214,.3);color:var(--bone);background:none}
 @media (hover:hover){
-  .btn-brass:hover{background:#dab975}
+  .btn-brass:hover{background:#e8c877}
   .btn-line:hover{border-color:var(--brass);color:var(--brass)}
   .lang button:hover{color:var(--bone)}
   .lang button[aria-pressed=true]:hover{color:var(--dial)}
@@ -84,8 +86,10 @@ button,input,textarea{font:inherit;color:inherit}
 .bar .btn{padding:8px 16px;font-size:.84rem}
 
 /* ---------- hero ---------- */
-.hero{position:relative;background:var(--dial);color:var(--bone);overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 75% at var(--gx) 46%,rgba(201,163,92,.13),transparent 70%);pointer-events:none}
+.hero{position:relative;background:linear-gradient(165deg,var(--dial-hi) 0%,var(--dial) 48%,var(--dial-deep) 100%);color:var(--bone);overflow:hidden}
+.logo{display:block;height:auto;aspect-ratio:636.05/175.71}
+.hero-logo{width:clamp(196px,25vw,290px);margin-bottom:clamp(24px,3.2vw,36px)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 75% at var(--gx) 46%,rgba(219,177,88,.13),transparent 70%);pointer-events:none}
 .hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:clamp(28px,5vw,76px);align-items:center;padding-block:clamp(36px,6.5vw,80px) clamp(40px,7vw,86px)}
 .eyebrow{font:500 .74rem/1.2 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
 [dir=rtl] .eyebrow{font-size:1rem}
@@ -107,7 +111,7 @@ button,input,textarea{font:inherit;color:inherit}
 .ring{fill:none;stroke:var(--dial-line);stroke-width:1}
 .tick{fill:none;stroke:rgba(235,230,214,.5);stroke-width:5;stroke-linecap:round;stroke-dasharray:1 100;transition:stroke-dasharray .55s var(--spring),stroke .35s;animation:tick-in .55s var(--ease) both;animation-delay:calc(250ms + var(--i) * 22ms)}
 .tick[data-v=must]{stroke:var(--brass);stroke-dasharray:100 100}
-.tick[data-v=nice]{stroke:rgba(201,163,92,.62);stroke-dasharray:56 100}
+.tick[data-v=nice]{stroke:rgba(219,177,88,.62);stroke-dasharray:56 100}
 .tick[data-v=no]{stroke:rgba(235,230,214,.3);stroke-dasharray:22 100}
 .tick.hov{stroke:#fff}
 .hit{fill:none;stroke:transparent;stroke-width:15;pointer-events:stroke;cursor:pointer}
@@ -143,8 +147,8 @@ button,input,textarea{font:inherit;color:inherit}
 @keyframes bump{from{transform:translateY(24%);opacity:.2}}
 @keyframes gleam{0%{opacity:0;transform:rotate(-90deg)}15%,80%{opacity:1}100%{opacity:0;transform:rotate(270deg)}}
 @keyframes pulse{40%{transform:scale(1.2)}}
-@keyframes flash{0%,100%{background-color:transparent}25%{background-color:rgba(201,163,92,.2)}}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(201,163,92,.6)}70%,100%{box-shadow:0 0 0 20px rgba(201,163,92,0)}}
+@keyframes flash{0%,100%{background-color:transparent}25%{background-color:rgba(219,177,88,.2)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(219,177,88,.6)}70%,100%{box-shadow:0 0 0 20px rgba(219,177,88,0)}}
 
 /* ---------- feature ledger ---------- */
 main{padding-bottom:12px}
@@ -179,8 +183,8 @@ main{padding-bottom:12px}
 .note-wrap.open>div{visibility:visible;transition-delay:0s}
 .note-wrap textarea{margin-top:8px;max-width:58ch}
 input[type=text],textarea{display:block;width:100%;padding:11px 13px;background:var(--card);border:1px solid var(--rule);border-radius:10px;font-size:1rem;line-height:1.5;resize:vertical;transition:border-color .25s,box-shadow .25s}
-input[type=text]:focus,textarea:focus{outline:none;border-color:var(--brass-deep);box-shadow:0 0 0 3px rgba(201,163,92,.28)}
-::placeholder{color:#89948e;opacity:1}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--brass-deep);box-shadow:0 0 0 3px rgba(219,177,88,.28)}
+::placeholder{color:#8a93a0;opacity:1}
 
 .seg{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;background:var(--card);border:1px solid var(--rule);border-radius:999px;isolation:isolate}
 .seg button{position:relative;z-index:1;padding:10px 4px;border:0;background:none;border-radius:999px;color:var(--ink-2);font-size:.86rem;font-weight:500;line-height:1.3;white-space:nowrap;cursor:pointer;transition:color .25s}
@@ -212,11 +216,11 @@ input[type=text]:focus,textarea:focus{outline:none;border-color:var(--brass-deep
 .extra textarea{max-width:720px}
 
 /* ---------- review ---------- */
-.review{position:relative;margin-top:clamp(52px,8vw,92px);padding-block:clamp(46px,7vw,84px) 36px;background:var(--dial);color:var(--bone);scroll-margin-top:58px}
+.review{position:relative;margin-top:clamp(52px,8vw,92px);padding-block:clamp(46px,7vw,84px) 36px;background:linear-gradient(180deg,var(--dial) 0%,var(--dial-deep) 100%);color:var(--bone);scroll-margin-top:58px}
 .review h2{font:500 clamp(1.95rem,4.6vw,3.1rem)/1.08 var(--display);letter-spacing:-.012em}
 [dir=rtl] .review h2{font-weight:700;line-height:1.4}
 .status{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:26px;padding:14px 20px;border:1px solid var(--dial-line);border-radius:14px;font-weight:500;transition:border-color .4s,color .4s}
-.status.ok{border-color:rgba(201,163,92,.55);color:var(--brass)}
+.status.ok{border-color:rgba(219,177,88,.55);color:var(--brass)}
 .status .btn{padding:8px 16px;font-size:.84rem}
 .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:34px}
 .sum h3{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--dial-line);font:600 .78rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase}
@@ -236,6 +240,8 @@ input[type=text]:focus,textarea:focus{outline:none;border-color:var(--brass-deep
 .linkish{padding:0;border:0;background:none;color:var(--bone-dim);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .linkish.strong{color:var(--brass)}
 .reset .foot-note{margin-inline-start:auto}
+.sig{display:flex;justify-content:center;margin-top:clamp(34px,5vw,52px)}
+.sig .logo{width:172px}
 
 /* ---------- print ---------- */
 #printout{display:none}
@@ -244,6 +250,7 @@ input[type=text]:focus,textarea:focus{outline:none;border-color:var(--brass-deep
   body{background:#fff;color:#000}
   .bar,.hero,main,.review{display:none!important}
   #printout{display:block;font-size:10.5pt;line-height:1.45}
+  #printout .logo{width:52mm;margin-bottom:12pt}
   #printout h1{font:500 21pt/1.2 var(--display);margin-bottom:4pt}
   #printout h2{font:600 11pt/1.3 var(--body);margin:16pt 0 6pt;text-transform:uppercase;letter-spacing:.08em}
   #printout .meta{color:#444}
@@ -259,6 +266,7 @@ input[type=text]:focus,textarea:focus{outline:none;border-color:var(--brass-deep
 @media (max-width:860px){
   .hero-in{grid-template-columns:minmax(0,1fr)}
   .hero-text{display:contents}
+  .hero-text>.hero-logo{order:0}
   .hero-text>.eyebrow{order:1}
   .hero-text>h1{order:2}
   .hero-text>.lead{order:3}
@@ -294,10 +302,12 @@ input[type=text]:focus,textarea:focus{outline:none;border-color:var(--brass-deep
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="elite-gold" gradientUnits="userSpaceOnUse" x1="0" y1="-13.6" x2="630.05" y2="156.1"><stop offset="0" stop-color="#F6E4B2"/><stop offset="0.17" stop-color="#E4BF68"/><stop offset="0.36" stop-color="#C99B3F"/><stop offset="0.54" stop-color="#F4DC9C"/><stop offset="0.72" stop-color="#DBB158"/><stop offset="0.88" stop-color="#C5953D"/><stop offset="1" stop-color="#EBCD82"/></linearGradient><linearGradient id="elite-gold-m" gradientUnits="userSpaceOnUse" x1="-141.42" y1="-141.42" x2="141.42" y2="141.42"><stop offset="0" stop-color="#F6E4B2"/><stop offset="0.17" stop-color="#E4BF68"/><stop offset="0.36" stop-color="#C99B3F"/><stop offset="0.54" stop-color="#F4DC9C"/><stop offset="0.72" stop-color="#DBB158"/><stop offset="0.88" stop-color="#C5953D"/><stop offset="1" stop-color="#EBCD82"/></linearGradient></defs><symbol id="elite-logo" viewBox="-3 -16.6 636.05 175.71"><path fill="url(#elite-gold)" d="M66.4 79.1L111.37 34.13L84.85 7.61L21.21 71.25L84.85 134.89L130.67 89.07L141.28 99.68L84.85 156.1L0 71.25L84.85 -13.6L132.58 34.13L77 89.71ZM135.34 84.4L145.95 73.8L156.55 84.4L145.95 95.01Z"/><rect x="186.55" y="9.25" width="1.5" height="124" fill="url(#elite-gold)" opacity=".55"/><path fill="url(#elite-gold)" d="M229.05 0L245.05 0L245.05 100L229.05 100ZM220.55 0L284.05 0L284.05 4.6L220.55 4.6ZM220.55 95.4L288.05 95.4L288.05 100L220.55 100ZM284.05 0L284.05 27L280.75 27Q280.75 4.6 271.05 4.6L271.05 0ZM275.05 100L275.05 95.4Q284.75 95.4 284.75 69L288.05 69L288.05 100ZM245.05 46.5L266.05 46.5L266.05 51.1L245.05 51.1ZM257.05 46.5Q262.75 46.5 262.75 36.3L266.05 36.3L266.05 61.3L262.75 61.3Q262.75 51.1 257.05 51.1ZM325.55 0L341.55 0L341.55 100L325.55 100ZM317.05 0L350.05 0L350.05 4.6L317.05 4.6ZM317.05 95.4L381.55 95.4L381.55 100L317.05 100ZM368.55 100L368.55 95.4Q378.25 95.4 378.25 69L381.55 69L381.55 100ZM416.05 0L432.05 0L432.05 100L416.05 100ZM407.55 0L440.55 0L440.55 4.6L407.55 4.6ZM407.55 95.4L440.55 95.4L440.55 100L407.55 100ZM493.55 0L509.55 0L509.55 100L493.55 100ZM467.55 0L535.55 0L535.55 4.6L467.55 4.6ZM485.05 95.4L518.05 95.4L518.05 100L485.05 100ZM535.55 0L535.55 27L532.25 27Q532.25 4.6 522.55 4.6L522.55 0ZM480.55 0L480.55 4.6Q470.85 4.6 470.85 27L467.55 27L467.55 0ZM571.05 0L587.05 0L587.05 100L571.05 100ZM562.55 0L626.05 0L626.05 4.6L562.55 4.6ZM562.55 95.4L630.05 95.4L630.05 100L562.55 100ZM626.05 0L626.05 27L622.75 27Q622.75 4.6 613.05 4.6L613.05 0ZM617.05 100L617.05 95.4Q626.75 95.4 626.75 69L630.05 69L630.05 100ZM587.05 46.5L608.05 46.5L608.05 51.1L587.05 51.1ZM599.05 46.5Q604.75 46.5 604.75 36.3L608.05 36.3L608.05 61.3L604.75 61.3Q604.75 51.1 599.05 51.1Z"/><path fill="url(#elite-gold)" d="M228.29 126.8Q230.83 126.8 232.72 128.02Q234.61 129.25 235.48 131.49H233.05Q232.41 130.09 231.19 129.34Q229.98 128.58 228.29 128.58Q226.67 128.58 225.38 129.34Q224.09 130.09 223.36 131.48Q222.62 132.87 222.62 134.74Q222.62 136.58 223.36 137.97Q224.09 139.36 225.38 140.12Q226.67 140.88 228.29 140.88Q229.98 140.88 231.19 140.13Q232.41 139.39 233.05 137.99H235.48Q234.61 140.21 232.72 141.42Q230.83 142.63 228.29 142.63Q226.14 142.63 224.37 141.62Q222.6 140.61 221.58 138.81Q220.55 137.01 220.55 134.74Q220.55 132.47 221.58 130.66Q222.6 128.85 224.37 127.82Q226.14 126.8 228.29 126.8ZM248.32 140.85H253.74V142.5H246.29V127H248.32ZM266.58 127V136.81Q266.58 138.88 267.6 139.88Q268.61 140.88 270.41 140.88Q272.19 140.88 273.2 139.88Q274.21 138.88 274.21 136.81V127H276.24V136.78Q276.24 138.72 275.46 140.04Q274.68 141.37 273.36 142.01Q272.03 142.66 270.39 142.66Q268.74 142.66 267.42 142.01Q266.1 141.37 265.33 140.04Q264.56 138.72 264.56 136.78V127ZM297.88 138.34Q297.88 139.52 297.28 140.47Q296.68 141.41 295.54 141.96Q294.39 142.5 292.84 142.5H287.05V127H292.61Q294.19 127 295.3 127.52Q296.42 128.05 296.97 128.93Q297.53 129.82 297.53 130.94Q297.53 132.31 296.78 133.22Q296.04 134.12 294.81 134.52Q295.66 134.65 296.36 135.21Q297.06 135.76 297.47 136.58Q297.88 137.41 297.88 138.34ZM289.08 133.69H292.48Q293.9 133.69 294.68 133.03Q295.46 132.36 295.46 131.18Q295.46 130 294.68 129.34Q293.9 128.67 292.44 128.67H289.08ZM295.86 138.14Q295.86 136.85 294.97 136.11Q294.08 135.36 292.59 135.36H289.08V140.83H292.66Q294.17 140.83 295.02 140.12Q295.86 139.41 295.86 138.14ZM320.64 127V142.5H318.62V135.47H310.73V142.5H308.7V127H310.73V133.8H318.62V127ZM331.46 134.74Q331.46 132.47 332.5 130.66Q333.53 128.85 335.31 127.83Q337.09 126.82 339.24 126.82Q341.42 126.82 343.2 127.83Q344.98 128.85 346.01 130.65Q347.03 132.45 347.03 134.74Q347.03 137.03 346.01 138.83Q344.98 140.63 343.2 141.64Q341.42 142.66 339.24 142.66Q337.09 142.66 335.31 141.64Q333.53 140.63 332.5 138.82Q331.46 137.01 331.46 134.74ZM344.96 134.74Q344.96 132.87 344.22 131.48Q343.47 130.09 342.18 129.34Q340.89 128.58 339.24 128.58Q337.6 128.58 336.31 129.34Q335.02 130.09 334.27 131.48Q333.53 132.87 333.53 134.74Q333.53 136.58 334.27 137.99Q335.02 139.39 336.32 140.14Q337.62 140.9 339.24 140.9Q340.87 140.9 342.17 140.14Q343.47 139.39 344.22 137.99Q344.96 136.58 344.96 134.74ZM359.87 127V136.81Q359.87 138.88 360.88 139.88Q361.89 140.88 363.69 140.88Q365.47 140.88 366.49 139.88Q367.5 138.88 367.5 136.81V127H369.52V136.78Q369.52 138.72 368.74 140.04Q367.96 141.37 366.64 142.01Q365.32 142.66 363.67 142.66Q362.03 142.66 360.7 142.01Q359.38 141.37 358.61 140.04Q357.85 138.72 357.85 136.78V127ZM380.34 138.36H382.5Q382.61 139.45 383.4 140.2Q384.19 140.94 385.7 140.94Q387.14 140.94 387.98 140.22Q388.81 139.5 388.81 138.36Q388.81 137.47 388.32 136.92Q387.83 136.36 387.1 136.07Q386.37 135.78 385.12 135.45Q383.59 135.05 382.66 134.65Q381.74 134.25 381.08 133.39Q380.43 132.54 380.43 131.09Q380.43 129.82 381.07 128.85Q381.72 127.87 382.89 127.33Q384.05 126.8 385.57 126.8Q387.74 126.8 389.13 127.89Q390.52 128.98 390.7 130.78H388.48Q388.37 129.89 387.54 129.21Q386.72 128.53 385.36 128.53Q384.1 128.53 383.3 129.19Q382.5 129.85 382.5 131.03Q382.5 131.87 382.97 132.4Q383.45 132.94 384.15 133.22Q384.85 133.49 386.12 133.85Q387.66 134.27 388.59 134.68Q389.52 135.09 390.19 135.95Q390.86 136.81 390.86 138.27Q390.86 139.41 390.26 140.41Q389.66 141.41 388.48 142.03Q387.3 142.66 385.7 142.66Q384.16 142.66 382.95 142.11Q381.74 141.57 381.05 140.6Q380.36 139.63 380.34 138.36ZM403.7 128.65V133.83H409.35V135.49H403.7V140.83H410.01V142.5H401.68V126.98H410.01V128.65ZM446.77 142.93Q444.75 142.93 443.02 142.1Q441.29 141.28 440.24 139.82Q439.18 138.37 439.18 136.5Q439.18 135.24 439.75 134.09Q440.31 132.95 441.2 132.07Q442.09 131.2 443.04 130.83Q441.87 129.49 441.87 127.83Q441.87 126.48 442.7 125.4Q443.53 124.31 444.81 123.68Q446.1 123.05 447.45 123.05Q448.86 123.05 449.91 123.82Q450.97 124.59 450.97 125.87Q450.97 126.45 450.66 127.04Q450.36 127.62 449.93 127.98Q449.5 128.35 449.13 128.35Q448.86 128.35 448.86 128.14Q449.04 127.59 449.1 127.3Q449.16 127 449.16 126.76Q449.16 125.78 448.46 125.11Q447.75 124.43 446.77 124.43Q445.86 124.43 445.09 124.92Q444.32 125.41 443.86 126.21Q443.41 127 443.41 127.98Q443.41 129.52 444.42 130.4Q445.15 130.19 445.61 130.19Q446.47 130.19 447.19 130.53Q447.91 130.86 447.91 131.48Q447.91 132.06 447.29 132.38Q446.68 132.7 445.92 132.7Q444.75 132.7 444.02 132.06Q441.81 133.93 441.81 136.25Q441.81 137.72 442.52 138.95Q443.22 140.17 444.43 140.89Q445.64 141.61 447.14 141.61Q448.83 141.61 450.3 140.74Q451.77 139.87 452.68 138.41Q453.6 136.96 453.6 135.24Q453.6 134.05 452.88 133.14Q452.16 132.24 451.06 132.24Q450.2 132.24 449.56 132.7Q448.92 133.16 448.92 133.93Q448.92 134.42 449.24 134.6Q449.56 134.78 449.97 134.87Q450.39 134.97 450.71 135.17Q451.03 135.36 451.03 135.85Q451.03 136.38 450.74 136.77Q450.45 137.17 450.02 137.29Q449.53 137.29 448.98 136.94Q448.43 136.59 448.04 135.98Q447.66 135.36 447.66 134.6Q447.66 133.47 448.27 132.59Q448.89 131.72 449.9 131.2Q450.91 130.68 452.07 130.68Q453.3 130.71 453.74 130.73Q454.18 130.74 454.4 130.74Q455.47 130.74 456.28 130.27Q457.09 129.79 457.09 128.9Q457.09 128.44 456.82 128.12Q456.54 127.8 456.11 127.8Q455.65 127.8 455.3 128.08Q454.95 128.35 454.49 128.35Q454.12 128.35 453.86 128.05Q453.6 127.74 453.6 127.34Q453.6 126.64 454.4 126.02Q456.11 126.02 457.17 126.79Q458.23 127.56 458.23 128.9Q458.23 130.25 457.29 131.08Q456.36 131.9 454.8 131.9Q454.71 131.9 454.51 131.89Q454.31 131.87 454 131.84Q455.69 133.34 455.69 135.64Q455.69 137.14 454.95 138.47Q454.22 139.81 452.97 140.8Q451.73 141.8 450.13 142.36Q448.52 142.93 446.77 142.93ZM498.22 138.34Q498.22 139.52 497.62 140.47Q497.02 141.41 495.88 141.96Q494.73 142.5 493.17 142.5H487.39V127H492.95Q494.53 127 495.64 127.52Q496.75 128.05 497.31 128.93Q497.87 129.82 497.87 130.94Q497.87 132.31 497.12 133.22Q496.38 134.12 495.15 134.52Q496 134.65 496.7 135.21Q497.4 135.76 497.81 136.58Q498.22 137.41 498.22 138.34ZM489.41 133.69H492.82Q494.24 133.69 495.02 133.03Q495.8 132.36 495.8 131.18Q495.8 130 495.02 129.34Q494.24 128.67 492.77 128.67H489.41ZM496.2 138.14Q496.2 136.85 495.31 136.11Q494.42 135.36 492.93 135.36H489.41V140.83H493Q494.51 140.83 495.35 140.12Q496.2 139.41 496.2 138.14ZM511.06 127V142.5H509.04V127ZM523.9 140.85H529.33V142.5H521.88V127H523.9ZM542.17 140.85H547.6V142.5H540.15V127H542.17ZM560.44 127V142.5H558.42V127ZM581.4 139.05H574.64L573.39 142.5H571.26L576.86 127.09H579.2L584.78 142.5H582.64ZM580.82 137.41 578.02 129.58 575.22 137.41ZM603.76 142.5 600.07 136.16H597.62V142.5H595.6V127H600.6Q602.36 127 603.57 127.6Q604.78 128.2 605.38 129.22Q605.98 130.25 605.98 131.56Q605.98 133.16 605.06 134.38Q604.14 135.61 602.29 136.01L606.18 142.5ZM597.62 134.54H600.6Q602.25 134.54 603.07 133.73Q603.89 132.92 603.89 131.56Q603.89 130.18 603.08 129.42Q602.27 128.67 600.6 128.67H597.62ZM630.05 134.78Q630.05 137.16 629.06 138.91Q628.07 140.65 626.22 141.58Q624.36 142.5 621.83 142.5H617V127H621.83Q624.36 127 626.22 127.95Q628.07 128.89 629.06 130.65Q630.05 132.4 630.05 134.78ZM627.99 134.78Q627.99 131.89 626.4 130.27Q624.81 128.65 621.83 128.65H619.02V140.83H621.83Q624.83 140.83 626.41 139.24Q627.99 137.65 627.99 134.78Z"/></symbol><symbol id="elite-mark" viewBox="-145.42 -145.42 290.84 290.84"><path fill="url(#elite-gold-m)" d="M-21.76 13.08L53.19 -61.87L9 -106.07L-97.07 0L9 106.07L85.37 29.7L103.05 47.38L9 141.42L-132.42 0L9 -141.42L88.55 -61.87L-4.08 30.76ZM93.15 21.92L110.82 4.24L128.5 21.92L110.82 39.6Z"/></symbol></svg>
+
 <header class="bar">
   <div class="wrap bar-in">
     <div class="brand">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="#c9a35c" stroke-width="3.4" stroke-dasharray="2.4 2.9"/></svg>
+      <svg viewBox="0 0 290.84 290.84" role="img" aria-label="Elite Clubhouse &amp; Billiard"><use href="#elite-mark"/></svg>
       <span data-t="brand">Feature selection</span>
     </div>
     <span class="bar-count"><b id="barN">6</b><span class="bc-long" data-t="barOf"> of 36 decided</span><span class="bc-short">/36</span></span>
@@ -314,20 +324,21 @@ input[type=text]:focus,textarea:focus{outline:none;border-color:var(--brass-deep
 <section class="hero">
   <div class="wrap hero-in">
     <div class="hero-text">
-      <p class="eyebrow rise" style="--d:0" data-t="eyebrow">Employee management system</p>
-      <h1 class="rise" style="--d:1" data-t="h1">Choose what your employee system will do.</h1>
-      <p class="lead rise" style="--d:2" data-t="lead">Mark each of the 36 features below, answer five short questions, then send your choices back to us. It takes about ten minutes.</p>
-      <ol class="steps rise" style="--d:3">
+      <svg class="logo hero-logo rise" viewBox="0 0 636.05 175.71" role="img" aria-label="Elite Clubhouse &amp; Billiard" style="--d:0"><use href="#elite-logo"/></svg>
+      <p class="eyebrow rise" style="--d:1" data-t="eyebrow">Employee management system</p>
+      <h1 class="rise" style="--d:2" data-t="h1">Choose what your employee system will do.</h1>
+      <p class="lead rise" style="--d:3" data-t="lead">Mark each of the 36 features below, answer five short questions, then send your choices back to us. It takes about ten minutes.</p>
+      <ol class="steps rise" style="--d:4">
         <li><span class="sn">1</span><b data-t="step1">Choose</b><span class="sd" data-t="step1d">Must have, Nice to have or Not needed, for each feature.</span></li>
         <li><span class="sn">2</span><b data-t="step2">Answer</b><span class="sd" data-t="step2d">Five questions that set the size of the system.</span></li>
         <li><span class="sn">3</span><b data-t="step3">Send</b><span class="sd" data-t="step3d">One tap sends your choices back by WhatsApp.</span></li>
       </ol>
-      <div class="hero-cta rise" style="--d:4">
+      <div class="hero-cta rise" style="--d:5">
         <button class="btn btn-brass" id="start" type="button" data-t="start">Start choosing</button>
         <span class="saved" id="savedNote" data-t="saved">Your progress saves on this device as you go.</span>
       </div>
     </div>
-    <div class="hero-dial rise" style="--d:2">
+    <div class="hero-dial rise" style="--d:3">
       <div class="dial" id="dial">
         <div class="guilloche"></div>
         <svg id="dialSvg" viewBox="0 0 400 400" role="img" aria-label="6 / 36">
@@ -407,6 +418,7 @@ input[type=text]:focus,textarea:focus{outline:none;border-color:var(--brass-deep
         <button class="linkish" id="resetNo" type="button" data-t="resetNo">Keep my answers</button></span>
       <span class="foot-note" data-t="foot">Your answers stay on this device until you send them.</span>
     </div>
+    <div class="sig"><svg class="logo" viewBox="0 0 636.05 175.71" role="img" aria-label="Elite Clubhouse &amp; Billiard"><use href="#elite-logo"/></svg></div>
   </div>
 </section>
 
@@ -416,9 +428,9 @@ input[type=text]:focus,textarea:focus{outline:none;border-color:var(--brass-deep
 (() => {
 "use strict";
 
-// Put your WhatsApp number here (digits only, with country code, for example "201001234567")
-// to open your chat directly. Left empty, the client picks the chat in WhatsApp.
-const OWNER_WHATSAPP = "";
+// The WhatsApp number the answers go to: digits only, with the country code.
+// Left empty, the client picks the chat in WhatsApp.
+const OWNER_WHATSAPP = "201115411197";
 const STORE_KEY = "employee-system-checklist.v1";
 const CHOICES = ["must", "nice", "no"];
 const WA_LIMIT = 6000; // longest encoded message put in a WhatsApp link before it is shortened
@@ -524,6 +536,7 @@ const T = {
     empty: "None yet",
     wa: "Send on WhatsApp", share: "Share", copy: "Copy answers", pdf: "Save as PDF",
     waDone: "WhatsApp is opening with your answers ready. Choose our chat and press send.",
+    waDoneDirect: "WhatsApp is opening with your answers ready. Press send.",
     copied: "Copied. Paste it into a WhatsApp or email message to us.",
     copyFail: "Could not copy automatically. Select the text below and copy it.",
     reset: "Start over", resetAsk: "Clear every choice and answer?", resetYes: "Yes, clear", resetNo: "Keep my answers",
@@ -568,6 +581,7 @@ const T = {
     empty: "لا شيء بعد",
     wa: "إرسال عبر واتساب", share: "مشاركة", copy: "نسخ الإجابات", pdf: "حفظ بصيغة PDF",
     waDone: "يُفتح واتساب الآن وإجاباتكم جاهزة. اختاروا محادثتنا واضغطوا إرسال.",
+    waDoneDirect: "يُفتح واتساب الآن وإجاباتكم جاهزة. اضغطوا إرسال.",
     copied: "تم النسخ. الصقوها في رسالة واتساب أو بريد إلكتروني إلينا.",
     copyFail: "تعذّر النسخ تلقائيًا. حدّدوا النص أدناه وانسخوه.",
     reset: "البدء من جديد", resetAsk: "هل تريدون مسح كل الاختيارات والإجابات؟", resetYes: "نعم، امسحوها", resetNo: "أبقوا إجاباتي",
@@ -859,7 +873,7 @@ function renderPrintout() {
   const rows = ITEMS.map(it => `<tr><td>${it.short}</td><td>${esc(it[L].name)}</td><td class="d">${esc(t(state.choice[it.id] || "none"))}</td><td>${esc(state.note[it.id] || "")}</td></tr>`).join("");
   const details = [["q1", a.q1], ["q2", a.q2], ["q3", a.q3], ["q4", a.q4 && t("q4" + a.q4)], ["q5", a.q5 && t("q5" + a.q5)]]
     .map(([k, v]) => `<tr><td>${esc(t(k))}</td><td class="d">${esc((v || "").trim() || "-")}</td></tr>`).join("");
-  $("#printout").innerHTML = `<h1>${esc(t("msgTitle"))}</h1><p class="meta">${meta}</p>
+  $("#printout").innerHTML = `<svg class="logo" viewBox="0 0 636.05 175.71" role="img" aria-label="Elite Clubhouse &amp; Billiard"><use href="#elite-logo"/></svg><h1>${esc(t("msgTitle"))}</h1><p class="meta">${meta}</p>
 <table><thead><tr><th>#</th><th>${esc(t("colFeature"))}</th><th>${esc(t("colDecision"))}</th><th>${esc(t("colNote"))}</th></tr></thead><tbody>${rows}</tbody></table>
 <h2>${esc(t("detailsTitle"))}</h2><table><tbody>${details}</tbody></table>
 ${a.extra.trim() ? `<h2>${esc(t("msgExtra"))}</h2><p>${esc(a.extra.trim()).replace(/\n/g, "<br>")}</p>` : ""}`;
@@ -964,7 +978,7 @@ $("#toReview").addEventListener("click", e => {
 
 waEl.addEventListener("pointerdown", updateLinks);
 waEl.addEventListener("focus", updateLinks);
-waEl.addEventListener("click", () => { updateLinks(); toast(t("waDone")); });
+waEl.addEventListener("click", () => { updateLinks(); toast(t(OWNER_WHATSAPP ? "waDoneDirect" : "waDone")); });
 $("#copy").addEventListener("click", async () => {
   const text = buildText();
   try {
